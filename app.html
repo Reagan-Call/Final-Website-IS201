@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYROX Workout Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f1ea;
+            color: #222222;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            color: #1f3a5f;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        button {
+            background-color: #1f3a5f;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+
+        button:hover {
+            background-color: #30527f;
+        }
+
+        .workout-box {
+            margin-top: 20px;
+            padding: 25px;
+            background: #eef3f8;
+            border-radius: 10px;
+            min-height: 180px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #1f3a5f;
+        }
+
+        .nav-links {
+            margin-top: 30px;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            margin: 10px;
+            text-decoration: none;
+            color: white;
+            background-color: #1f3a5f;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .nav-links a:hover {
+            background-color: #30527f;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>HYROX Workout Generator</h1>
+        <p>Click the button to generate a HYROX style workout for the day.</p>
+
+        <button onclick="generateWorkout()">Generate Workout</button>
+
+        <div class="workout-box">
+            <p><span class="label">Focus:</span> <span id="focus">Press the button to begin</span></p>
+            <p><span class="label">Run:</span> <span id="run">Your running piece will appear here</span></p>
+            <p><span class="label">Station:</span> <span id="station">Your station work will appear here</span></p>
+            <p><span class="label">Finisher:</span> <span id="finisher">Your finisher will appear here</span></p>
+        </div>
+
+        <div class="nav-links">
+            <a href="scratch.html">Back to Scratch Page</a>
+            <a href="index.html">Back to Professional Page</a>
+        </div>
+    </div>
+
+    <script>
+        function generateWorkout() {
+            const focuses = [
+                "Aerobic endurance",
+                "Race pace preparation",
+                "Strength endurance",
+                "Speed and recovery",
+                "Mental toughness",
+                "Full body conditioning"
+            ];
+
+            const runs = [
+                "4 x 800 meter run at moderate pace",
+                "3 x 1 kilometer run at race pace",
+                "20 minute steady state run",
+                "6 x 400 meter fast intervals",
+                "2 mile easy run then 4 short sprints",
+                "5 x 500 meter run with 1 minute rest"
+            ];
+
+            const stations = [
+                "50 wall balls and 50 walking lunges",
+                "4 rounds of 20 burpees and 25 air squats",
+                "Sled push simulation, heavy walking lunges, and row intervals",
+                "3 rounds of 20 kettlebell swings and 15 push ups",
+                "100 meter farmer carry repeated 4 times",
+                "3 rounds of 15 dumbbell thrusters and 20 box step ups"
+            ];
+
+            const finishers = [
+                "Hold a plank for 3 rounds of 1 minute",
+                "Complete 50 sit ups and 50 mountain climbers",
+                "Walk for 5 minutes and stretch hips and hamstrings",
+                "10 minute easy cooldown jog",
+                "3 rounds of 20 bicycle crunches and 20 leg raises",
+                "Foam roll and mobility work for 10 minutes"
+            ];
+
+            const randomFocus = focuses[Math.floor(Math.random() * focuses.length)];
+            const randomRun = runs[Math.floor(Math.random() * runs.length)];
+            const randomStation = stations[Math.floor(Math.random() * stations.length)];
+            const randomFinisher = finishers[Math.floor(Math.random() * finishers.length)];
+
+            document.getElementById("focus").textContent = randomFocus;
+            document.getElementById("run").textContent = randomRun;
+            document.getElementById("station").textContent = randomStation;
+            document.getElementById("finisher").textContent = randomFinisher;
+        }
+    </script>
+
+</body>
+</html>
